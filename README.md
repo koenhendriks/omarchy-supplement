@@ -48,6 +48,7 @@ install down first, then add packages, then layer config on top.
 | `install-sentry-cli.sh` | Sentry CLI |
 | `install-slackcli.sh` | slackcli, for reading and sending Slack messages from the terminal |
 | `install-teams.sh` | Teams for Linux |
+| `install-vox.sh` | [Vox](https://github.com/koenhendriks/vox): noise removal, EQ and compression on the microphone, offered to every app as the Vox Microphone, with switchable profiles from the tray. Turns it on, now and at login |
 | `install-outlook.sh` | Outlook as an Omarchy webapp |
 | `install-yaak.sh` | Yaak, with a WebKitGTK workaround in its desktop entry |
 | `install-wifiman.sh` | WifiMan Desktop, with the same WebKitGTK workaround |

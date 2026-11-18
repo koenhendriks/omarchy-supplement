@@ -62,6 +62,7 @@ fi
 . ./install-whatsapp.sh
 . ./install-telegram.sh
 . ./install-teams.sh
+. ./install-vox.sh
 . ./install-outlook.sh
 . ./install-slack.sh
 . ./install-slackcli.sh
