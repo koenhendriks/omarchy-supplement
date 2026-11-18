@@ -43,6 +43,7 @@ install down first, then add packages, then layer config on top.
 | `install-nextcloud.sh` | Nextcloud client, plus sync exclusions for agent scratch and lock files |
 | `install-glab.sh` | GitLab CLI |
 | `install-claude-sessions.sh` | [claude-sessions](https://github.com/koenhendriks/claude-sessions): fuzzy finder that lists and continues every Claude Code session |
+| `install-claude-sudo.sh` | Lets Claude Code run `sudo` through a zenity password dialog that says why it is asking: installs `claude/bin/sudo-askpass`, sets `SUDO_ASKPASS` in `~/.claude/settings.json` and keeps a marked block in `~/.claude/CLAUDE.md` |
 | `install-jira-cli.sh` | jira-cli, pointed at the work Jira with the `.env` token in `~/.netrc` |
 | `install-sentry-cli.sh` | Sentry CLI |
 | `install-slackcli.sh` | slackcli, for reading and sending Slack messages from the terminal |
@@ -71,6 +72,7 @@ install down first, then add packages, then layer config on top.
 | `lib/omarchy-plugin.sh` | Shared clone/patch/restart helpers for the plugin installers |
 | `hypr/` | Hyprland override modules in Lua (bindings, monitors, windows, input, looknfeel, custom layout) |
 | `omarchy/` | Quickshell bar layout fragment, plus the scripts its command modules run |
+| `claude/` | The askpass dialog and the CLAUDE.md block `install-claude-sudo.sh` installs |
 | `vpn/` | VPN profiles and certificates -> see [vpn/README.md](vpn/README.md) |
 
 ## Config overrides

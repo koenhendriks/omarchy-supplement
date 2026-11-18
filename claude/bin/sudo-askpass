@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# SUDO_ASKPASS helper: sudo -A runs this with its own prompt as $1 and reads the
+# password from stdout. SUDO_REASON, when set by the caller, says why it is asking.
+
+text=${1:-Password for sudo}
+[[ -n $SUDO_REASON ]] && text="$SUDO_REASON"$'\n\n'"$text"
+
+# --entry --hide-text, not --password: zenity 4's password dialog silently ignores
+# --text, so the reason would never show. The entry dialog prints its text
+# literally, so the reason has to stay plain text; Pango markup shows up as tags.
+exec zenity --entry --hide-text --title="sudo" --text="$text" 2>/dev/null
