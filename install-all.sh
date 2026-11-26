@@ -69,6 +69,7 @@ fi
 . ./install-yaak.sh
 . ./install-wifiman.sh
 . ./install-opendeck.sh
+. ./install-vox-opendeck.sh
 . ./install-logiops.sh
 . ./install-chrome-profiles.sh
 . ./install-le-ca.sh
