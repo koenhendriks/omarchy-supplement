@@ -79,6 +79,16 @@ source = require(
     "strip width cap",
 )
 
+# Dragging a widget off the bar removes it from shell.json, and a slip of the
+# mouse does exactly that (the tray went missing this way). With no reordering
+# the layout only changes through shell.json, `omarchy bar` or these scripts.
+source = require(
+    source,
+    '      readonly property bool canReorder: root.shell && typeof root.shell.mutateShellConfig === "function"\n',
+    "      readonly property bool canReorder: false\n",
+    "drag reorder switch",
+)
+
 path.write_text(source)
 PY
     echo "Patching $PLUGIN_ID failed; the packaged bar's shape must have changed"

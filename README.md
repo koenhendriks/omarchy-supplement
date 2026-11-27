@@ -63,7 +63,7 @@ install down first, then add packages, then layer config on top.
 | `install-video-accel.sh` | `vainfo`, to see which VA-API driver resolved |
 | `install-hyprland-overrides.sh` | Adds `dofile()` lines for `hypr/*.lua` |
 | `install-omasnap.sh` | Installs `omasnap/omasnap.conf`: the screenshot editor opens as a window, so it lands on the focused monitor |
-| `install-omarchy-bar.sh` | Rebuilds the `<user>.bar` plugin: a patched clone with `maxWidth` |
+| `install-omarchy-bar.sh` | Rebuilds the `<user>.bar` plugin: a patched clone with `maxWidth` and drag-to-reorder turned off |
 | `install-omarchy-notifications.sh` | Rebuilds the `<user>.notifications` plugin: top-centre toasts and a muted-app list |
 | `install-omarchy-workspaces.sh` | Rebuilds the `<user>.workspaces` plugin so clicking the active workspace cycles through `custom_center` too, and puts the toggle on `PATH` |
 | `install-omarchy-calculator-plugin.sh` | Adds the menu calculator plugin, which stands in for the built-in `omarchy.menu` |
@@ -197,6 +197,11 @@ bar's window already spans the whole screen, draws only a strip along its edge
 and masks pointer input to that strip, so the patch narrows and centres the strip
 and the uncovered edges stay clickable. Insetting the window with margins is the
 obvious implementation and it breaks every panel: see the note below.
+
+The clone also turns off drag-to-reorder (`canReorder` is `false`). Dragging a
+widget off the bar removes it from `shell.json`, and a stray drag is how the tray
+once went missing. The layout now changes only through `shell.json`,
+`omarchy bar` or `omarchy/shell-bar.json`.
 
 The clone is **derived, never hand-edited**: every run rebuilds it from the
 packaged bar and re-applies the patches, so an `omarchy update` that improves the
