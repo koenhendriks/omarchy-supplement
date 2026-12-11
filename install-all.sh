@@ -57,6 +57,7 @@ fi
 . ./install-glab.sh
 . ./install-claude-sessions.sh
 . ./install-claude-sudo.sh
+. ./install-kanso.sh
 . ./install-jira-cli.sh
 . ./install-sentry-cli.sh
 . ./install-whatsapp.sh

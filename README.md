@@ -44,6 +44,7 @@ install down first, then add packages, then layer config on top.
 | `install-glab.sh` | GitLab CLI |
 | `install-claude-sessions.sh` | [claude-sessions](https://github.com/koenhendriks/claude-sessions): fuzzy finder that lists and continues every Claude Code session |
 | `install-claude-sudo.sh` | Lets Claude Code run `sudo` through a zenity password dialog that says why it is asking: installs `claude/bin/sudo-askpass`, sets `SUDO_ASKPASS` in `~/.claude/settings.json` and keeps a marked block in `~/.claude/CLAUDE.md` |
+| `install-kanso.sh` | [Kanso](https://github.com/koenhendriks/kanso): terminal cockpit for Jira tickets, GitLab merge requests and Claude Code sessions, from the AUR (`kanso-tui-bin`) |
 | `install-jira-cli.sh` | jira-cli, pointed at the work Jira with the `.env` token in `~/.netrc` |
 | `install-sentry-cli.sh` | Sentry CLI |
 | `install-slackcli.sh` | slackcli, for reading and sending Slack messages from the terminal |
