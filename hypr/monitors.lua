@@ -198,6 +198,16 @@ else
   -- HDMI-A-1 comes up with the lower monitor id.
   pin_workspaces("DP-1", "lua:custom_center", block_of("DP-1", 1))
   pin_workspaces("HDMI-A-1", "dwindle", block_of("HDMI-A-1", 0))
+
+  -- Hyprland starts with focus on the lowest monitor id, which is the Dell here,
+  -- and autostarted apps (Slack) open on the focused monitor. Start on the
+  -- ultrawide instead. Order against Omarchy's own hyprland.start reconcile does
+  -- not matter: it only restores whichever monitor was focused before it ran.
+  hl.on("hyprland.start", function()
+    if hl.get_monitor("DP-1") then
+      hl.dispatch(hl.dsp.focus({ monitor = "DP-1" }))
+    end
+  end)
 end
 
 record_custom_center()
