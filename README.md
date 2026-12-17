@@ -28,7 +28,6 @@ install down first, then add packages, then layer config on top.
 | Path | What it is |
 | --- | --- |
 | `install-all.sh` | Runs everything below, in order |
-| `install-browser.sh` | Installs Chrome and makes it the default browser |
 | `remove-webapps.sh` | Clears every Omarchy webapp |
 | `remove-preinstalled.sh` | Drops preinstalled apps not wanted here (aether, monologue, obsidian, libreoffice, pinta, cliamp) |
 | `install-bind.sh` | `bind`, for `dig` and friends |
@@ -365,7 +364,7 @@ line, collected here so it is findable.
   `/usr/share/chromium/extensions` and launches the app. `install-1password.sh`
   calls the helper rather than the service installer for both reasons: a GUI
   opening in the middle of `install-all.sh` is not wanted, and the extension step
-  targets Chromium while `install-browser.sh` makes Google Chrome the default,
+  targets Chromium while Google Chrome is Omarchy's default browser since 4.6,
   which reads a different directory. The packages are identical either way.
 - **openvpn3 stores a *snapshot* of a profile.** Certificates and credential
   files are inlined at import time. Editing `vpn/MassMarket.ovpn` does nothing

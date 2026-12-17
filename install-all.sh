@@ -31,7 +31,6 @@ fi
 # Install all packages in order
 . ./copy-resources.sh
 . ./install-snap-pac.sh
-. ./install-browser.sh
 . ./remove-webapps.sh
 . ./remove-preinstalled.sh
 . ./install-cronie.sh
