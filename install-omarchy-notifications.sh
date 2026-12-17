@@ -73,14 +73,26 @@ source = require(
         anchors.topMargin: surface.margins.top
         // Room for the arrival's scale animation, and the gap from the edge.
         readonly property int motionInset: Style.spacing.sm
-        width: service.notificationWidth + motionInset + surface.margins.right""",
+        width: surface.maxCardWidth + motionInset + surface.margins.right""",
     """        anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         anchors.topMargin: surface.margins.top
         // Room for the arrival's scale animation on either side.
         readonly property int motionInset: Style.spacing.sm
-        width: service.notificationWidth + 2 * motionInset""",
+        width: surface.maxCardWidth + 2 * motionInset""",
     "deck clipper",
+)
+
+# The deck inside the clipper carries the same edge gap as a right margin; left
+# in, it pushes the deck that far left of centre.
+source = require(
+    source,
+    """          id: deck
+          anchors.right: parent.right
+          anchors.rightMargin: surface.margins.right""",
+    """          id: deck
+          anchors.horizontalCenter: parent.horizontalCenter""",
+    "deck anchors",
 )
 
 # There is no per-app mute in the shell -- the quiet state is a single `dnd`
@@ -108,8 +120,8 @@ source = require(
 # exist to cut through DND, and nothing should let a muted app cut through a mute.
 source = require(
     source,
-    """    var muted = Delivery.quietReason(row, doNotDisturb)""",
-    """    var muted = service.isMuted(row) ? "muted" : Delivery.quietReason(row, doNotDisturb)""",
+    """    var muted = Delivery.quietReason(row, doNotDisturb, fullscreenOn(targetDisplayName))""",
+    """    var muted = service.isMuted(row) ? "muted" : Delivery.quietReason(row, doNotDisturb, fullscreenOn(targetDisplayName))""",
     "muted app filter",
 )
 
