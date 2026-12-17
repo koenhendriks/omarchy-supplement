@@ -791,6 +791,13 @@ line, collected here so it is findable.
   existing ticket). `install-all.sh` now uses `omarchy-sudo-passwordless` instead
   and does not rely on the credential cache. Why it held out is still unexplained,
   so re-check before trusting a keep-alive here again.
+- **A full-width bar after `omarchy update` is the clone failing to load.** When
+  the packaged bar changes shape, the old `koen.bar` clone can reference a type
+  that no longer exists (`ScreenMoveRemap is not a type` after 4.6), and the shell
+  logs `bar option koen.bar failed to load, falling back to omarchy.bar` and draws
+  the stock, uncapped bar. Nothing is wrong with `shell.json`; re-running
+  `install-omarchy-bar.sh` rebuilds the clone from the new packaged bar.
+  `journalctl --user | grep "failed to load"` confirms it.
 - **PIE cannot install from `install-all.sh`, even with passwordless sudo.**
   It refuses to elevate whenever stdin is not a terminal
   (`SudoRequiresInteractiveTerminal`), regardless of a NOPASSWD rule. So no
