@@ -792,6 +792,14 @@ line, collected here so it is findable.
   existing ticket). `install-all.sh` now uses `omarchy-sudo-passwordless` instead
   and does not rely on the credential cache. Why it held out is still unexplained,
   so re-check before trusting a keep-alive here again.
+- **PIE cannot install from `install-all.sh`, even with passwordless sudo.**
+  It refuses to elevate whenever stdin is not a terminal
+  (`SudoRequiresInteractiveTerminal`), regardless of a NOPASSWD rule. So no
+  installer here calls `pie install`; phpredis comes from `php-redis` instead.
+  Modules that PIE built earlier are unowned files at the same paths the repo
+  packages ship (`redis.so`, `sodium.so`), and pacman refuses the package on a
+  file conflict until they are removed. The AUR `pie` itself pulls in
+  `php-sodium`, so a leftover PIE-built `sodium.so` breaks installing PIE.
 - **`omarchy-sudo-keepalive` has to be sourced, not run.** It kills its background
   loop from an `EXIT` trap, and executing it as a command reaches that trap
   immediately — so the loop is gone before it refreshes anything.
