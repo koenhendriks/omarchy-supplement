@@ -212,11 +212,11 @@ clone rather than leaving a broken bar.
 
 **Centre master in the layout cycle.** Clicking the active workspace in the bar
 (and `SUPER + ALT + L`) cycles its layout, and the stock
-`omarchy-hyprland-workspace-layout-toggle` only knows dwindle, scrolling and
-floating. `install-omarchy-workspaces.sh` clones the workspaces widget, points
+`omarchy-hyprland-workspace-layout-toggle` only knows dwindle, floating and
+scrolling. `install-omarchy-workspaces.sh` clones the workspaces widget, points
 its click at `omarchy/bin/omarchy-supplement-workspace-layout-toggle` and gives
 `custom_center` a columns glyph. That toggle cycles `custom_center`, dwindle,
-scrolling and floating on the workspaces `hypr/monitors.lua` lists in
+floating and scrolling on the workspaces `hypr/monitors.lua` lists in
 `~/.local/state/omarchy-supplement/custom-center-workspaces`, and hands every
 other workspace to the stock one.
 

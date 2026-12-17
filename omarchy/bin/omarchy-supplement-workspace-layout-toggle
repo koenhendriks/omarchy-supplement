@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Omarchy's omarchy-hyprland-workspace-layout-toggle cycles dwindle, scrolling
-# and floating, and has no way back to custom_center: it steps from any layout it
+# Omarchy's omarchy-hyprland-workspace-layout-toggle cycles dwindle, floating
+# and scrolling, and has no way back to custom_center: it steps from any layout it
 # does not know to dwindle, and landing on dwindle (Omarchy's default) deletes the
 # saved mode, so custom_center only returns at the next reload, behind the bar's
 # back. On the workspaces monitors.lua pins to custom_center this cycles
-# custom_center -> dwindle -> scrolling -> floating instead; everywhere else the
+# custom_center -> dwindle -> floating -> scrolling instead; everywhere else the
 # stock toggle runs unchanged.
 
 DIRECTION=${1:-next}
@@ -33,7 +33,7 @@ MODE_FILE="$MODES_DIR/$WORKSPACE.lua"
 CURRENT=$(sed -n 's/.*mode = "\([a-z]*\)".*/\1/p' "$MODE_FILE" 2>/dev/null)
 CURRENT=${CURRENT:-$CUSTOM}
 
-ORDER=("$CUSTOM" dwindle scrolling floating)
+ORDER=("$CUSTOM" dwindle floating scrolling)
 INDEX=0
 for i in "${!ORDER[@]}"; do
   [[ ${ORDER[$i]} == "$CURRENT" ]] && INDEX=$i
