@@ -82,7 +82,8 @@ local DELL_RIGHT = "desc:Dell Inc. DELL U2715H GH85D7AH0WYS"
 -- globally, so each monitor owns a block of ten: SUPER + 3 on a monitor holding
 -- block 1 lands on workspace 13, and the bar relabels it 3. Which monitor holds
 -- which block is decided the first time it is seen and remembered in
--- ~/.local/state/omarchy/monitor-workspaces, one line per monitor: block,
+-- ~/.local/state/omarchy/monitors/workspaces (Omarchy 4.6 moved it there from
+-- ~/.local/state/omarchy/monitor-workspaces), one line per monitor: block,
 -- connector while plugged in, identity (the EDID make, model and serial). The
 -- bar reads that same file. A workspace rule names the global number, so the
 -- ranges pinned here follow the block instead of assuming 1-10 -- which is what
@@ -107,7 +108,7 @@ local SLOTS = 10
 -- plugged in, and the rest blocks in Hyprland monitor-id order.
 local function block_of(output, fallback)
   local identity = output:gsub("^desc:", "")
-  local state = require("default.hypr.paths").state_home .. "/omarchy/monitor-workspaces"
+  local state = require("default.hypr.paths").state_home .. "/omarchy/monitors/workspaces"
   local file = io.open(state, "r")
 
   if not file then
@@ -207,6 +208,38 @@ else
     if hl.get_monitor("DP-1") then
       hl.dispatch(hl.dsp.focus({ monitor = "DP-1" }))
     end
+  end)
+
+  -- Focusing at hyprland.start alone stopped being enough with Omarchy 4.6:
+  -- something later in startup hands focus back to the Dell, and with Hyprland's
+  -- debug log off there is no trace of what. So for the first minute of the
+  -- session, a window that opens on the Dell is also carried to the ultrawide.
+  --
+  -- The minute is counted from the start time in HYPRLAND_INSTANCE_SIGNATURE
+  -- (<hash>_<epoch>_<ns>) rather than from a flag set at hyprland.start: Lua
+  -- state is rebuilt on every reload, and Omarchy can reload during startup.
+  local started = tonumber((os.getenv("HYPRLAND_INSTANCE_SIGNATURE") or ""):match("_(%d+)_%d+$"))
+
+  hl.on("window.open", function(window)
+    if not started or os.time() - started > 60 then
+      return
+    end
+
+    local ultrawide = hl.get_monitor("DP-1")
+
+    -- Special workspaces (negative ids) hold the scratchpad and Omarchy's own
+    -- hidden windows, which have to stay where their rules put them.
+    if not (window and window.monitor and window.workspace and ultrawide and ultrawide.active_workspace)
+      or window.monitor.name ~= "HDMI-A-1"
+      or window.workspace.id < 0 then
+      return
+    end
+
+    hl.dispatch(hl.dsp.window.move({
+      workspace = tostring(ultrawide.active_workspace.id),
+      follow = true,
+      window = "address:" .. window.address,
+    }))
   end)
 end
 
