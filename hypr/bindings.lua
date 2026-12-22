@@ -30,8 +30,9 @@ o.bind("CTRL + ALT + T", "Terminal", { omarchy = "terminal" })
 -- Omarchy's own screenshot flow (the PRINT key) on a Mac-style shortcut.
 o.bind("ALT + SHIFT + 4", "Screenshot", "omarchy-capture-screenshot")
 
--- File manager on SUPER + E (Omarchy's own is SUPER + SHIFT + F).
-o.bind("SUPER + E", "File manager", { launch = "nautilus --new-window" })
+-- File manager on SUPER + E (Omarchy's own is SUPER + SHIFT + F). Going through
+-- omarchy-launch-files follows Omarchy's pick, which moved from Nautilus to Folio.
+o.bind("SUPER + E", "File manager", { omarchy = "files" })
 
 -- Close windows with SUPER + Q only. Omarchy binds SUPER + Q to close as well
 -- as SUPER + W, so binding it again here would close twice per press.
