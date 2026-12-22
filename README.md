@@ -66,6 +66,7 @@ install down first, then add packages, then layer config on top.
 | `install-omarchy-bar.sh` | Rebuilds the `<user>.bar` plugin: a patched clone with `maxWidth` and drag-to-reorder turned off |
 | `install-omarchy-notifications.sh` | Rebuilds the `<user>.notifications` plugin: top-centre toasts and a muted-app list |
 | `install-omarchy-workspaces.sh` | Rebuilds the `<user>.workspaces` plugin so clicking the active workspace cycles through `custom_center` too, and puts the toggle on `PATH` |
+| `install-omarchy-tray.sh` | Rebuilds the `<user>.tray` plugin, which pins arriving tray icons when `autoPin` is enabled in the bar layout |
 | `install-omarchy-calculator-plugin.sh` | Adds the menu calculator plugin, which stands in for the built-in `omarchy.menu` |
 | `install-omarchy-spotify-plugin.sh` | Adds the Omarchy Spotify plugin and installs its playback backend up front |
 | `install-omarchy-shell.sh` | Merges `omarchy/shell-bar.json` into the Quickshell bar layout, installs the bar's command scripts, and puts the VPN toggle on `PATH` as `vpn` |
@@ -118,7 +119,7 @@ The mapping from the old waybar config:
 | `custom/weather`, `custom/update` | `omarchy.weather`, `omarchy.system-update` |
 | `custom/voxtype`, `custom/screenrecording-indicator`, `custom/idle-indicator`, `custom/notification-silencing-indicator` | `omarchy.indicators` (Dictation, ScreenRecording, StayAwake, Dnd) |
 | `custom/claudebar` | `omarchy.agents` |
-| `tray`, `bluetooth`, `network`, `pulseaudio` | `omarchy.tray`, `omarchy.bluetooth`, `omarchy.network`, `omarchy.audio` |
+| `tray`, `bluetooth`, `network`, `pulseaudio` | `<user>.tray`, `omarchy.bluetooth`, `omarchy.network`, `omarchy.audio` |
 | `battery`, `clock` | `omarchy.power`, `omarchy.clock` |
 | `cpu` (a btop launcher) | `cpu`, a custom command module reading out CPU temperature and load |
 | `custom/vpn-mass`, `custom/vpn-sand` | `vpn-mass`, `vpn-sand`, custom command modules running `omarchy/bar/vpn` |
@@ -418,11 +419,10 @@ line, collected here so it is findable.
   `config["bar"].update(fragment)`, which is per *top-level key*, and `layout` is
   one of them. So the whole layout is replaced wholesale: widget order, and every
   widget the fragment does not name. Per-widget settings living on a layout entry
-  used to go with it, which emptied the tray's `pinned` list and dropped every
-  tray icon into the collapsed drawer behind the chevron. The merge now starts
-  each entry from the live entry of the same id, so settings the fragment does
-  not mention (the tray's `pinned` and `hidden`) survive, while a key the
-  fragment *does* set still wins. The clock is where that shows: right-clicking it walks `CLOCK_FORMATS` and writes the chosen format
+  used to go with it. The merge now starts each entry from the live entry of
+  the same id and applies the fragment's settings on top. The tray layout
+  enables `autoPin`, which shows every eligible tray icon on the bar as soon
+  as it registers. Right-clicking the clock walks `CLOCK_FORMATS` and writes the chosen format
   back to its `shell.json` entry, so a format picked by clicking survives
   restarts and then quietly goes back to the fragment's on the next
   `./install-all.sh`. It reads as the installer having no opinion about the clock

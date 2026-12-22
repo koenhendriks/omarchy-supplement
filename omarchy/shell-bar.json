@@ -39,7 +39,8 @@
     ],
     "right": [
       {
-        "id": "omarchy.tray"
+        "id": "@user@.tray",
+        "autoPin": true
       },
       {
         "id": "vpn-mass",
