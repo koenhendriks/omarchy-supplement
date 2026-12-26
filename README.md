@@ -53,7 +53,7 @@ install down first, then add packages, then layer config on top.
 | `install-yaak.sh` | Yaak, with a WebKitGTK workaround in its desktop entry |
 | `install-wifiman.sh` | WifiMan Desktop, with the same WebKitGTK workaround |
 | `install-opendeck.sh` | OpenDeck (Stream Deck), plus a udev reload the pacman hook misses |
-| `install-vox-opendeck.sh` | Vox's OpenDeck plugin, for Stream Deck keys that switch Vox profiles, play the soundboard and turn effects on and off |
+| `install-vox-opendeck.sh` | Vox's OpenDeck plugin, for Stream Deck keys that switch Vox profiles, play the soundboard and turn effects on and off. If Vox lacks the `opendeck` command, setup skips the plugin. Upgrade Vox and rerun `./install-vox-opendeck.sh` |
 | `install-logiops.sh` | logiops, plus a config turning the MX Master 3's thumb button into a workspace switch |
 | `install-chrome-profiles.sh` | Per-profile Chrome launchers (`koen`, `yourhosting`) |
 | `install-le-ca.sh` | Let's Encrypt roots into the system trust store |
